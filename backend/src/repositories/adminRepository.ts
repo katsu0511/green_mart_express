@@ -43,6 +43,14 @@ export const getOrderMonths = () => {
   `;
 };
 
+export const findCategory = (id: number): Promise<Category | null> => {
+  return prisma.category.findUnique({
+    where: {
+      id,
+    },
+  });
+};
+
 export const createCategory = (name: string, slug: string): Promise<Category> => {
   return prisma.category.create({
     data: {
