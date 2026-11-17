@@ -10,16 +10,6 @@ export const getCategories = async (): Promise<Category[]> => {
   }
 };
 
-export const getCategory = async (id: number): Promise<Category> => {
-  const category = await categoryRepository.findCategory(id);
-
-  if (!category) {
-    throw new AppError(404, 'Category not found');
-  }
-
-  return category;
-};
-
 export const updateCategory = async (id: number, name: string, slug: string): Promise<Category> => {
   const category = await categoryRepository.findCategory(id);
 

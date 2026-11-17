@@ -26,6 +26,16 @@ export const getDashboard = async () => {
   }
 };
 
+export const getCategory = async (id: number): Promise<Category> => {
+  const category = await adminRepository.findCategory(id);
+
+  if (!category) {
+    throw new AppError(404, 'Category not found');
+  }
+
+  return category;
+};
+
 export const createCategory = async (name: string, slug: string): Promise<Category> => {
   try {
     return await adminRepository.createCategory(name, slug);
