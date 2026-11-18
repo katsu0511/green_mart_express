@@ -7,6 +7,12 @@ export const getDashboard = async (_req: Request, res: Response) => {
   res.status(200).json(dashboardInfo);
 };
 
+export const getCategory = async (req: Request, res: Response) => {
+  const { id } = req.params;
+  const category: Category = await adminService.getCategory(Number(id));
+  res.status(200).json(category);
+};
+
 export const createCategory = async (req: Request, res: Response) => {
   const { name, slug } = req.body;
   const category: Category = await adminService.createCategory(name, slug);
