@@ -60,6 +60,18 @@ export const createCategory = (name: string, slug: string): Promise<Category> =>
   });
 };
 
+export const updateCategory = (id: number, name: string, slug: string): Promise<Category> => {
+  return prisma.category.update({
+    where: {
+      id,
+    },
+    data: {
+      name,
+      slug,
+    },
+  });
+};
+
 export const updateStock = (productId: number, quantity: number) => {
   return prisma.$transaction(async (tx) => {
     const product = await tx.product.findUnique({
