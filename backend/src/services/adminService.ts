@@ -1,8 +1,8 @@
 import * as adminRepository from '@/repositories/adminRepository.js';
 import type { Category } from '@/lib/generated/prisma/client.js';
+import { AppError } from '@/lib/appError.js';
 import type { Product } from '@/types/product.js';
 import { dateToDateTimeString } from '@/lib/dateConvert.js';
-import { AppError } from '@/lib/appError.js';
 import { findProductById } from '@/repositories/productRepository.js';
 
 export const getDashboard = async () => {
@@ -41,6 +41,20 @@ export const createCategory = async (name: string, slug: string): Promise<Catego
     return await adminRepository.createCategory(name, slug);
   } catch (error) {
     throw new Error('Failed to create category');
+  }
+};
+
+export const updateCategory = async (id: number, name: string, slug: string): Promise<Category> => {
+  const category = await adminRepository.findCategory(id);
+
+  if (!category) {
+    throw new AppError(404, 'Category not found');
+  }
+
+  try {
+    return await adminRepository.updateCategory(id, name, slug);
+  } catch (error) {
+    throw new Error('Failed to update category');
   }
 };
 
