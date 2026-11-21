@@ -6,10 +6,3 @@ export const getCategories = async (_req: Request, res: Response) => {
   const categories: Category[] = await categoryService.getCategories();
   res.status(200).json(categories);
 };
-
-export const updateCategory = async (req: Request, res: Response) => {
-  const { id } = req.params;
-  const { name, slug } = req.body;
-  const category: Category = await categoryService.updateCategory(Number(id), name, slug);
-  res.status(200).json(category);
-};

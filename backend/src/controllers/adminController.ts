@@ -19,6 +19,13 @@ export const createCategory = async (req: Request, res: Response) => {
   res.status(201).json(category);
 };
 
+export const updateCategory = async (req: Request, res: Response) => {
+  const { id } = req.params;
+  const { name, slug } = req.body;
+  const category: Category = await adminService.updateCategory(Number(id), name, slug);
+  res.status(200).json(category);
+};
+
 export const addStock = async (req: Request, res: Response) => {
   const productId = Number(req.params.id);
   const { quantity } = req.body;
