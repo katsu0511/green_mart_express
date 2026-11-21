@@ -14,7 +14,7 @@ router.post('/categories', authMiddleware, requireRole(Role.ADMIN), validate(cre
 router.put('/categories/:id', authMiddleware, requireRole(Role.ADMIN), validate(getCategorySchema, 'params'), validate(createCategorySchema, 'body'), updateCategory);
 router.patch('/products/:id/stock', authMiddleware, requireRole(Role.ADMIN), validate(adminProductIdSchema, 'params'), validate(stockUpdateSchema, 'body'), addStock);
 router.post('/products', authMiddleware, requireRole(Role.ADMIN), validate(createProductSchema, 'body'), createProduct);
-router.put('/products/:id/edit', authMiddleware, requireRole(Role.ADMIN), validate(adminProductIdSchema, 'params'), validate(updateProductSchema, 'body'), updateProduct);
+router.put('/products/:id', authMiddleware, requireRole(Role.ADMIN), validate(adminProductIdSchema, 'params'), validate(updateProductSchema, 'body'), updateProduct);
 router.delete('/products/:id', authMiddleware, requireRole(Role.ADMIN), validate(adminProductIdSchema, 'params'), deleteProduct);
 
 export default router;
