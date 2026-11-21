@@ -9,9 +9,9 @@ import { getCategorySchema, createCategorySchema, adminProductIdSchema, stockUpd
 const router = Router();
 
 router.get('/', authMiddleware, requireRole(Role.ADMIN), getDashboard);
-router.get('/:id', authMiddleware, requireRole(Role.ADMIN), validate(getCategorySchema, 'params'), getCategory);
+router.get('/categories/:id', authMiddleware, requireRole(Role.ADMIN), validate(getCategorySchema, 'params'), getCategory);
 router.post('/categories', authMiddleware, requireRole(Role.ADMIN), validate(createCategorySchema, 'body'), createCategory);
-router.put('/:id', authMiddleware, requireRole(Role.ADMIN), validate(getCategorySchema, 'params'), validate(createCategorySchema, 'body'), updateCategory);
+router.put('/categories/:id', authMiddleware, requireRole(Role.ADMIN), validate(getCategorySchema, 'params'), validate(createCategorySchema, 'body'), updateCategory);
 router.patch('/products/:id/stock', authMiddleware, requireRole(Role.ADMIN), validate(adminProductIdSchema, 'params'), validate(stockUpdateSchema, 'body'), addStock);
 router.post('/products', authMiddleware, requireRole(Role.ADMIN), validate(createProductSchema, 'body'), createProduct);
 router.put('/products/:id/edit', authMiddleware, requireRole(Role.ADMIN), validate(adminProductIdSchema, 'params'), validate(updateProductSchema, 'body'), updateProduct);
