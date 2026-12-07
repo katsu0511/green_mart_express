@@ -26,6 +26,26 @@ export const getDashboard = async () => {
   }
 };
 
+export const getOrdersByYearAndMonth = async (year: number, month: number) => {
+  try {
+    const startDate = new Date(year, month - 1, 1);
+    const endDate = new Date(year, month, 1);
+    const orders = await adminRepository.findOrders(startDate, endDate);
+    return orders;
+  } catch (error) {
+    throw new Error('Failed to fetch orders');
+  }
+};
+
+export const getOrderMonths = async () => {
+  try {
+    const orderMonths = await adminRepository.getOrderMonths();
+    return orderMonths.map(orderMonth => ({ year: Number(orderMonth.year), month: Number(orderMonth.month) }));
+  } catch (error) {
+    throw new Error('Failed to fetch order months');
+  }
+};
+
 export const getCategory = async (id: number): Promise<Category> => {
   const category = await adminRepository.findCategory(id);
 
