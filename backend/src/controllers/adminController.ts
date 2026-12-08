@@ -1,10 +1,22 @@
 import type { Request, Response } from 'express';
 import * as adminService from '@/services/adminService.js';
+import type { OrderMonthInfo } from '@/types/orderMonthData.js';
 import type { Category } from '@/lib/generated/prisma/client.js';
 
 export const getDashboard = async (_req: Request, res: Response) => {
   const dashboardInfo = await adminService.getDashboard();
   res.status(200).json(dashboardInfo);
+};
+
+export const getOrdersByYearAndMonth = async (req: Request, res: Response) => {
+  const { year, month } = req.validatedQuery as OrderMonthInfo;
+  const orders = await adminService.getOrdersByYearAndMonth(year, month);
+  res.status(200).json(orders);
+};
+
+export const getOrderMonths = async (_req: Request, res: Response) => {
+  const orderMonths = await adminService.getOrderMonths();
+  res.status(200).json(orderMonths);
 };
 
 export const getCategory = async (req: Request, res: Response) => {
