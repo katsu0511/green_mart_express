@@ -2,13 +2,15 @@ import { Router } from 'express';
 import { authMiddleware } from '@/middlewares/authMiddleware.js';
 import { requireRole } from '@/middlewares/requireRole.js';
 import { Role } from '@/lib/generated/prisma/client.js';
-import { getDashboard, getCategory, createCategory, updateCategory, addStock, createProduct, updateProduct, deleteProduct } from '@/controllers/adminController.js';
+import { getDashboard, getOrdersByYearAndMonth, getOrderMonths, getCategory, createCategory, updateCategory, addStock, createProduct, updateProduct, deleteProduct } from '@/controllers/adminController.js';
 import { validate } from '@/middlewares/validateMiddleware.js';
-import { getCategorySchema, createCategorySchema, adminProductIdSchema, stockUpdateSchema, createProductSchema, updateProductSchema } from '@/validations/adminValidation.js';
+import { getOrdersSchema, getCategorySchema, createCategorySchema, adminProductIdSchema, stockUpdateSchema, createProductSchema, updateProductSchema } from '@/validations/adminValidation.js';
 
 const router = Router();
 
 router.get('/', authMiddleware, requireRole(Role.ADMIN), getDashboard);
+router.get('/orders', authMiddleware, requireRole(Role.ADMIN), validate(getOrdersSchema, 'query'), getOrdersByYearAndMonth);
+router.get('/orders/months', authMiddleware, requireRole(Role.ADMIN), getOrderMonths);
 router.get('/categories/:id', authMiddleware, requireRole(Role.ADMIN), validate(getCategorySchema, 'params'), getCategory);
 router.post('/categories', authMiddleware, requireRole(Role.ADMIN), validate(createCategorySchema, 'body'), createCategory);
 router.put('/categories/:id', authMiddleware, requireRole(Role.ADMIN), validate(getCategorySchema, 'params'), validate(createCategorySchema, 'body'), updateCategory);
