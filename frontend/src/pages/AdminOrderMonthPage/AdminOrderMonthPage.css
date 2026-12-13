@@ -1,0 +1,106 @@
+.admin-order-month-page {
+  width: 100%;
+  height: 100%;
+  padding: 40px 24px 64px;
+}
+
+.admin-order-month-page__header {
+  margin-bottom: 48px;
+}
+
+.admin-order-month-page__eyebrow {
+  color: #777;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.admin-order-month-page__title {
+  font-size: 22px;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.admin-order-month-page__month-list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-order-month-page__month-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+  color: #222;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  min-height: 60px;
+  padding: 0 20px;
+  transition: all 0.15s ease;
+}
+
+.admin-order-month-page__month-link:hover {
+  background-color: #fafafa;
+  color: #222;
+  border-color: #bbb;
+  transform: translateY(-1px);
+}
+
+.admin-order-month-page__month-arrow {
+  color: #888;
+  font-size: 18px;
+}
+
+.admin-order-month-page__empty {
+  padding: 40px 20px;
+  border: 1px dashed #ddd;
+  border-radius: 8px;
+  text-align: center;
+  color: #777;
+}
+
+.admin-order-month-page__empty p {
+  margin: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 1024px) {
+  .admin-order-month-page {
+    padding: 36px 20px 60px;
+  }
+
+  .admin-order-month-page__header {
+    margin-bottom: 36px;
+  }
+
+  .admin-order-month-page__title {
+    font-size: 30px;
+  }
+
+  .admin-order-month-page__month-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-order-month-page__month-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-order-month-page {
+    padding: 28px 16px 48px;
+  }
+
+  .admin-order-month-page__title {
+    font-size: 27px;
+  }
+}

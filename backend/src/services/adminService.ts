@@ -1,8 +1,8 @@
 import * as adminRepository from '@/repositories/adminRepository.js';
 import type { Category } from '@/lib/generated/prisma/client.js';
+import { AppError } from '@/lib/appError.js';
 import type { Product } from '@/types/product.js';
 import { dateToDateTimeString } from '@/lib/dateConvert.js';
-import { AppError } from '@/lib/appError.js';
 import { findProductById } from '@/repositories/productRepository.js';
 
 export const getDashboard = async () => {
@@ -26,11 +26,55 @@ export const getDashboard = async () => {
   }
 };
 
+export const getOrdersByYearAndMonth = async (year: number, month: number) => {
+  try {
+    const startDate = new Date(year, month - 1, 1);
+    const endDate = new Date(year, month, 1);
+    const orders = await adminRepository.findOrders(startDate, endDate);
+    return orders;
+  } catch (error) {
+    throw new Error('Failed to fetch orders');
+  }
+};
+
+export const getOrderMonths = async () => {
+  try {
+    const orderMonths = await adminRepository.getOrderMonths();
+    return orderMonths.map(orderMonth => ({ year: Number(orderMonth.year), month: Number(orderMonth.month) }));
+  } catch (error) {
+    throw new Error('Failed to fetch order months');
+  }
+};
+
+export const getCategory = async (id: number): Promise<Category> => {
+  const category = await adminRepository.findCategory(id);
+
+  if (!category) {
+    throw new AppError(404, 'Category not found');
+  }
+
+  return category;
+};
+
 export const createCategory = async (name: string, slug: string): Promise<Category> => {
   try {
     return await adminRepository.createCategory(name, slug);
   } catch (error) {
     throw new Error('Failed to create category');
+  }
+};
+
+export const updateCategory = async (id: number, name: string, slug: string): Promise<Category> => {
+  const category = await adminRepository.findCategory(id);
+
+  if (!category) {
+    throw new AppError(404, 'Category not found');
+  }
+
+  try {
+    return await adminRepository.updateCategory(id, name, slug);
+  } catch (error) {
+    throw new Error('Failed to update category');
   }
 };
 

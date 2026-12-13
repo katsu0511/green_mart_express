@@ -1,5 +1,6 @@
 import type { Request, Response } from 'express';
 import * as adminService from '@/services/adminService.js';
+import type { OrderMonthInfo } from '@/types/orderMonthData.js';
 import type { Category } from '@/lib/generated/prisma/client.js';
 
 export const getDashboard = async (_req: Request, res: Response) => {
@@ -7,10 +8,34 @@ export const getDashboard = async (_req: Request, res: Response) => {
   res.status(200).json(dashboardInfo);
 };
 
+export const getOrdersByYearAndMonth = async (req: Request, res: Response) => {
+  const { year, month } = req.validatedQuery as OrderMonthInfo;
+  const orders = await adminService.getOrdersByYearAndMonth(year, month);
+  res.status(200).json(orders);
+};
+
+export const getOrderMonths = async (_req: Request, res: Response) => {
+  const orderMonths = await adminService.getOrderMonths();
+  res.status(200).json(orderMonths);
+};
+
+export const getCategory = async (req: Request, res: Response) => {
+  const { id } = req.params;
+  const category: Category = await adminService.getCategory(Number(id));
+  res.status(200).json(category);
+};
+
 export const createCategory = async (req: Request, res: Response) => {
   const { name, slug } = req.body;
   const category: Category = await adminService.createCategory(name, slug);
   res.status(201).json(category);
+};
+
+export const updateCategory = async (req: Request, res: Response) => {
+  const { id } = req.params;
+  const { name, slug } = req.body;
+  const category: Category = await adminService.updateCategory(Number(id), name, slug);
+  res.status(200).json(category);
 };
 
 export const addStock = async (req: Request, res: Response) => {

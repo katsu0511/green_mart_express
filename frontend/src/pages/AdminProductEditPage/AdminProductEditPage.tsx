@@ -82,7 +82,7 @@ export default function AdminProductEditPage() {
       return;
     }
 
-    const res = await fetch(`${API_BASE_URL}/api/admin/products/${productId}/edit`, {
+    const res = await fetch(`${API_BASE_URL}/api/admin/products/${productId}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',

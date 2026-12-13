@@ -43,8 +43,45 @@ export const getOrderMonths = () => {
   `;
 };
 
+export const findOrders = (startDate: Date, endDate: Date) => {
+  return prisma.order.findMany({
+    where: {
+      createdAt: {
+        gte: startDate,
+        lt: endDate,
+      },
+      status: {
+        not: 'CANCELLED',
+      },
+    },
+    orderBy: {
+      createdAt: 'asc',
+    },
+  });
+};
+
+export const findCategory = (id: number): Promise<Category | null> => {
+  return prisma.category.findUnique({
+    where: {
+      id,
+    },
+  });
+};
+
 export const createCategory = (name: string, slug: string): Promise<Category> => {
   return prisma.category.create({
+    data: {
+      name,
+      slug,
+    },
+  });
+};
+
+export const updateCategory = (id: number, name: string, slug: string): Promise<Category> => {
+  return prisma.category.update({
+    where: {
+      id,
+    },
     data: {
       name,
       slug,
