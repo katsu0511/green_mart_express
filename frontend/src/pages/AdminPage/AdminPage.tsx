@@ -126,7 +126,7 @@ export default function AdminPage() {
             <span className='admin-page__management-arrow'>→</span>
           </Link>
 
-          <Link to='/admin/orders' className='admin-page__management-card'>
+          <Link to='/admin/orders/months' className='admin-page__management-card'>
             <div className='admin-page__management-icon'>O</div>
             <div className='admin-page__management-content'>
               <h3>Orders</h3>
