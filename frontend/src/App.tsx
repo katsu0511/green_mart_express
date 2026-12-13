@@ -22,6 +22,8 @@ import AdminProductEditPage from '@/pages/AdminProductEditPage/AdminProductEditP
 import AdminCategoryListPage from '@/pages/AdminCategoryListPage/AdminCategoryListPage';
 import AdminCategoryAddPage from '@/pages/AdminCategoryAddPage/AdminCategoryAddPage';
 import AdminCategoryEditPage from '@/pages/AdminCategoryEditPage/AdminCategoryEditPage';
+import AdminOrderMonthPage from '@/pages/AdminOrderMonthPage/AdminOrderMonthPage';
+import AdminOrderListPage from '@/pages/AdminOrderListPage/AdminOrderListPage';
 
 export default function App() {
   return (
@@ -56,6 +58,8 @@ export default function App() {
                   <Route path='/admin/categories' element={<AdminCategoryListPage />} />
                   <Route path='/admin/categories/add' element={<AdminCategoryAddPage />} />
                   <Route path='/admin/categories/:id/edit' element={<AdminCategoryEditPage />} />
+                  <Route path='/admin/orders/months' element={<AdminOrderMonthPage />} />
+                  <Route path='/admin/orders' element={<AdminOrderListPage />} />
                 </Route>
 
               </Routes>
